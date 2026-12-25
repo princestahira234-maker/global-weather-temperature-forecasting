@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import requests
 from PIL import Image
 from xgboost import XGBRegressor
 
@@ -17,7 +18,7 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# PROFESSIONAL DASHBOARD DESIGN
+# PROFESSIONAL DASHBOARD DESIGN - UNCHANGED
 # --------------------------------------------------
 
 st.markdown("""
@@ -49,8 +50,6 @@ st.markdown("""
     padding: 1.5rem 2rem 3rem;
 }
 
-/* SIDEBAR */
-
 [data-testid="stSidebar"] {
     background: linear-gradient(
         180deg,
@@ -71,8 +70,6 @@ st.markdown("""
     color: #b8cce1 !important;
 }
 
-/* TEXT */
-
 h1, h2, h3, h4 {
     color: #f4f8ff !important;
 }
@@ -84,8 +81,6 @@ p, label {
 [data-testid="stCaptionContainer"] {
     color: #91a8c1 !important;
 }
-
-/* HERO */
 
 .hero-container {
     background: linear-gradient(
@@ -118,8 +113,6 @@ p, label {
     margin-top: 8px;
 }
 
-/* SECTION HEADINGS */
-
 [data-testid="stMarkdownContainer"] h2 {
     color: #eaf5ff;
     font-size: 1.35rem;
@@ -130,8 +123,6 @@ p, label {
     color: #dcecff;
     font-size: 1.1rem;
 }
-
-/* METRICS */
 
 [data-testid="stMetric"] {
     background: linear-gradient(
@@ -155,15 +146,11 @@ p, label {
     font-weight: 900;
 }
 
-/* SELECTBOX */
-
 [data-testid="stSelectbox"] > div > div {
     background: #10243d;
     border-color: #294663;
     border-radius: 10px;
 }
-
-/* FILE UPLOADER */
 
 [data-testid="stFileUploader"] {
     background: #10243d;
@@ -172,15 +159,11 @@ p, label {
     padding: 15px;
 }
 
-/* DATAFRAME */
-
 [data-testid="stDataFrame"] {
     border: 1px solid #294663;
     border-radius: 12px;
     overflow: hidden;
 }
-
-/* CHARTS */
 
 [data-testid="stPlotlyChart"] {
     background: #10243d;
@@ -188,8 +171,6 @@ p, label {
     border-radius: 14px;
     padding: 8px;
 }
-
-/* BUTTONS */
 
 .stButton button,
 .stDownloadButton button {
@@ -212,15 +193,11 @@ p, label {
     border: 1px solid #29d4e8;
 }
 
-/* FOOTER */
-
 .footer-text {
     color: #91a5be;
     text-align: center;
     font-size: 14px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width: 900px) {
     .block-container {
@@ -244,6 +221,106 @@ p, label {
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# OPEN-METEO API FUNCTIONS - NEW
+# --------------------------------------------------
+
+@st.cache_data(ttl=900)
+def get_city_coordinates(city, country):
+
+    url = "https://geocoding-api.open-meteo.com/v1/search"
+
+    params = {
+        "name": city,
+        "count": 10,
+        "language": "en",
+        "format": "json"
+    }
+
+    response = requests.get(
+        url,
+        params=params,
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    results = response.json().get("results", [])
+
+    if not results:
+        raise ValueError("City coordinates were not found.")
+
+    matching_results = [
+        place for place in results
+        if place.get("country", "").strip().lower()
+        == country.strip().lower()
+    ]
+
+    if matching_results:
+        selected_place = matching_results[0]
+    else:
+        selected_place = results[0]
+
+    return (
+        selected_place["latitude"],
+        selected_place["longitude"],
+        selected_place.get("country", country),
+        selected_place.get("timezone", "auto")
+    )
+
+
+@st.cache_data(ttl=900)
+def get_live_weather(latitude, longitude, timezone):
+
+    url = "https://api.open-meteo.com/v1/forecast"
+
+    params = {
+        "latitude": latitude,
+        "longitude": longitude,
+        "current": (
+            "temperature_2m,"
+            "relative_humidity_2m,"
+            "apparent_temperature,"
+            "is_day,"
+            "precipitation,"
+            "rain,"
+            "cloud_cover,"
+            "pressure_msl,"
+            "wind_speed_10m,"
+            "wind_direction_10m,"
+            "wind_gusts_10m,"
+            "weather_code"
+        ),
+        "hourly": (
+            "temperature_2m,"
+            "precipitation_probability,"
+            "relative_humidity_2m"
+        ),
+        "daily": (
+            "temperature_2m_max,"
+            "temperature_2m_min,"
+            "precipitation_sum,"
+            "precipitation_probability_max,"
+            "wind_speed_10m_max,"
+            "uv_index_max,"
+            "sunrise,"
+            "sunset"
+        ),
+        "timezone": timezone,
+        "forecast_days": 7
+    }
+
+    response = requests.get(
+        url,
+        params=params,
+        timeout=25
+    )
+
+    response.raise_for_status()
+
+    return response.json()
 
 
 # --------------------------------------------------
@@ -282,6 +359,8 @@ st.sidebar.markdown("""
 
 🌍 Country & City Analytics
 
+🌤️ Live Weather Intelligence
+
 📊 Interactive Weather Charts
 
 📥 Prediction Downloads
@@ -298,7 +377,7 @@ st.sidebar.markdown(
 
 
 # --------------------------------------------------
-# HERO SECTION - NO BANNER IMAGE
+# HERO SECTION
 # --------------------------------------------------
 
 left_status, right_status = st.columns([5, 1])
@@ -317,7 +396,7 @@ st.markdown("""
         Global Climate Intelligence & Temperature Prediction Platform.
         <br>
         Transforming weather observations into actionable
-        machine learning insights through XGBoost.
+        machine learning insights through XGBoost and live weather data.
     </div>
 
 </div>
@@ -393,7 +472,7 @@ if uploaded_file is not None:
 
 
         # ------------------------------------------
-        # ORIGINAL MODEL PREPROCESSING
+        # ORIGINAL MODEL PREPROCESSING - UNCHANGED
         # ------------------------------------------
 
         required_features = model.get_booster().feature_names
@@ -418,7 +497,7 @@ if uploaded_file is not None:
 
 
         # ------------------------------------------
-        # COUNTRY & CITY FILTERS
+        # COUNTRY & CITY FILTERS - ORIGINAL
         # ------------------------------------------
 
         st.divider()
@@ -427,7 +506,7 @@ if uploaded_file is not None:
 
         st.caption(
             "Select a country and city to explore "
-            "their predicted temperature insights."
+            "predicted temperature and live weather."
         )
 
         if "country" in df.columns and "location_name" in df.columns:
@@ -485,7 +564,419 @@ if uploaded_file is not None:
 
 
         # ------------------------------------------
-        # SELECTED LOCATION SUMMARY
+        # NEW: LIVE WEATHER API SECTION
+        # ------------------------------------------
+
+        st.divider()
+
+        st.subheader("🌤️ Live Weather Intelligence")
+
+        st.caption(
+            "Current weather conditions and 7-day forecast "
+            "for the selected location."
+        )
+
+        if (
+            selected_country != "All Countries"
+            and selected_city != "All Locations"
+        ):
+
+            try:
+
+                with st.spinner(
+                    f"Fetching live weather for {selected_city}..."
+                ):
+
+                    latitude, longitude, api_country, timezone = (
+                        get_city_coordinates(
+                            selected_city,
+                            selected_country
+                        )
+                    )
+
+                    weather_data = get_live_weather(
+                        latitude,
+                        longitude,
+                        timezone
+                    )
+
+                current = weather_data["current"]
+                daily = weather_data["daily"]
+                hourly = weather_data["hourly"]
+
+                st.success(
+                    f"Live weather data loaded for "
+                    f"{selected_city}, {api_country}"
+                )
+
+                st.caption(
+                    f"Coordinates: {latitude}, {longitude} | "
+                    f"Updated: {current.get('time', 'Not available')}"
+                )
+
+                # CURRENT WEATHER KPIs
+
+                st.markdown("#### 🌡️ Current Weather Conditions")
+
+                w1, w2, w3, w4 = st.columns(4)
+
+                w1.metric(
+                    "Temperature",
+                    f"{current['temperature_2m']} °C"
+                )
+
+                w2.metric(
+                    "Feels Like",
+                    f"{current['apparent_temperature']} °C"
+                )
+
+                w3.metric(
+                    "Humidity",
+                    f"{current['relative_humidity_2m']}%"
+                )
+
+                w4.metric(
+                    "Wind Speed",
+                    f"{current['wind_speed_10m']} km/h"
+                )
+
+                w5, w6, w7, w8 = st.columns(4)
+
+                w5.metric(
+                    "Rain",
+                    f"{current['rain']} mm"
+                )
+
+                w6.metric(
+                    "Precipitation",
+                    f"{current['precipitation']} mm"
+                )
+
+                w7.metric(
+                    "Cloud Cover",
+                    f"{current['cloud_cover']}%"
+                )
+
+                w8.metric(
+                    "Pressure",
+                    f"{current['pressure_msl']} hPa"
+                )
+
+                # WIND DETAILS
+
+                st.markdown("#### 💨 Wind & Atmospheric Details")
+
+                wind_col1, wind_col2, wind_col3 = st.columns(3)
+
+                wind_col1.metric(
+                    "Wind Direction",
+                    f"{current['wind_direction_10m']}°"
+                )
+
+                wind_col2.metric(
+                    "Wind Gusts",
+                    f"{current['wind_gusts_10m']} km/h"
+                )
+
+                wind_col3.metric(
+                    "Day / Night",
+                    "Day" if current["is_day"] == 1 else "Night"
+                )
+
+                # WEATHER GAUGES
+
+                st.markdown("#### 📊 Weather Condition Gauges")
+
+                gauge1, gauge2, gauge3 = st.columns(3)
+
+                gauge_values = [
+                    (
+                        "Humidity",
+                        current["relative_humidity_2m"],
+                        "%"
+                    ),
+                    (
+                        "Cloud Cover",
+                        current["cloud_cover"],
+                        "%"
+                    ),
+                    (
+                        "Wind Speed",
+                        current["wind_speed_10m"],
+                        " km/h"
+                    )
+                ]
+
+                for container, item in zip(
+                    [gauge1, gauge2, gauge3],
+                    gauge_values
+                ):
+
+                    title, value, suffix = item
+
+                    maximum = 100 if suffix == "%" else max(
+                        100, value * 1.5
+                    )
+
+                    fig = go.Figure(
+                        go.Indicator(
+                            mode="gauge+number",
+                            value=value,
+                            number={
+                                "suffix": suffix,
+                                "font": {
+                                    "color": "white",
+                                    "size": 28
+                                }
+                            },
+                            title={
+                                "text": title,
+                                "font": {
+                                    "color": "#b8cce1",
+                                    "size": 15
+                                }
+                            },
+                            gauge={
+                                "axis": {
+                                    "range": [0, maximum],
+                                    "tickcolor": "#b8cce1"
+                                },
+                                "bar": {
+                                    "color": "#29d4e8"
+                                },
+                                "bgcolor": "#10243d",
+                                "bordercolor": "#294663"
+                            }
+                        )
+                    )
+
+                    fig.update_layout(
+                        template="plotly_dark",
+                        paper_bgcolor="#10243d",
+                        plot_bgcolor="#10243d",
+                        height=250,
+                        margin=dict(
+                            l=20,
+                            r=20,
+                            t=55,
+                            b=10
+                        )
+                    )
+
+                    container.plotly_chart(
+                        fig,
+                        use_container_width=True
+                    )
+
+                # HOURLY WEATHER CHART
+
+                st.divider()
+
+                st.markdown("#### ⏱️ Hourly Temperature Forecast")
+
+                hourly_df = pd.DataFrame({
+                    "Time": hourly["time"],
+                    "Temperature": hourly["temperature_2m"],
+                    "Rain Probability": hourly[
+                        "precipitation_probability"
+                    ],
+                    "Humidity": hourly["relative_humidity_2m"]
+                })
+
+                hourly_df["Time"] = pd.to_datetime(
+                    hourly_df["Time"]
+                )
+
+                hourly_df = hourly_df.head(24)
+
+                hourly_fig = px.line(
+                    hourly_df,
+                    x="Time",
+                    y="Temperature",
+                    markers=True,
+                    title="Next 24 Hours Temperature"
+                )
+
+                hourly_fig.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#10243d",
+                    plot_bgcolor="#10243d",
+                    font=dict(color="#dcecff"),
+                    yaxis_title="Temperature (°C)",
+                    xaxis_title="Time"
+                )
+
+                hourly_fig.update_traces(
+                    line=dict(
+                        color="#29d4e8",
+                        width=3
+                    )
+                )
+
+                st.plotly_chart(
+                    hourly_fig,
+                    use_container_width=True
+                )
+
+                # RAIN PROBABILITY
+
+                st.markdown("#### 🌧️ Rain Probability Forecast")
+
+                rain_fig = px.bar(
+                    hourly_df,
+                    x="Time",
+                    y="Rain Probability",
+                    title="Next 24 Hours Rain Probability",
+                    labels={
+                        "Rain Probability": "Probability (%)"
+                    }
+                )
+
+                rain_fig.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#10243d",
+                    plot_bgcolor="#10243d",
+                    font=dict(color="#dcecff")
+                )
+
+                rain_fig.update_traces(
+                    marker_color="#168bff"
+                )
+
+                st.plotly_chart(
+                    rain_fig,
+                    use_container_width=True
+                )
+
+                # UV INDEX
+
+                st.divider()
+
+                st.markdown("#### ☀️ UV Index & 7-Day Forecast")
+
+                forecast_df = pd.DataFrame({
+                    "Date": daily["time"],
+                    "Maximum Temperature (°C)": daily[
+                        "temperature_2m_max"
+                    ],
+                    "Minimum Temperature (°C)": daily[
+                        "temperature_2m_min"
+                    ],
+                    "Rainfall (mm)": daily[
+                        "precipitation_sum"
+                    ],
+                    "Rain Probability (%)": daily[
+                        "precipitation_probability_max"
+                    ],
+                    "Maximum Wind (km/h)": daily[
+                        "wind_speed_10m_max"
+                    ],
+                    "UV Index": daily["uv_index_max"],
+                    "Sunrise": daily["sunrise"],
+                    "Sunset": daily["sunset"]
+                })
+
+                forecast_df["Date"] = pd.to_datetime(
+                    forecast_df["Date"]
+                ).dt.strftime("%d %b %Y")
+
+                st.dataframe(
+                    forecast_df,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                # FORECAST TEMPERATURE CHART
+
+                forecast_fig = px.line(
+                    forecast_df,
+                    x="Date",
+                    y=[
+                        "Maximum Temperature (°C)",
+                        "Minimum Temperature (°C)"
+                    ],
+                    markers=True,
+                    title="7-Day Temperature Forecast"
+                )
+
+                forecast_fig.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#10243d",
+                    plot_bgcolor="#10243d",
+                    font=dict(color="#dcecff"),
+                    yaxis_title="Temperature (°C)"
+                )
+
+                st.plotly_chart(
+                    forecast_fig,
+                    use_container_width=True
+                )
+
+                # UV SUMMARY
+
+                uv_values = daily["uv_index_max"]
+
+                if uv_values:
+                    max_uv = max(uv_values)
+
+                    st.metric(
+                        "Highest UV Index (7 Days)",
+                        round(max_uv, 1)
+                    )
+
+                # SUNRISE AND SUNSET
+
+                sun1, sun2 = st.columns(2)
+
+                sun1.metric(
+                    "Sunrise",
+                    daily["sunrise"][0].split("T")[-1]
+                )
+
+                sun2.metric(
+                    "Sunset",
+                    daily["sunset"][0].split("T")[-1]
+                )
+
+                # LIVE WEATHER DOWNLOAD
+
+                live_csv = forecast_df.to_csv(index=False)
+
+                st.download_button(
+                    label="📥 Download 7-Day Weather Forecast",
+                    data=live_csv,
+                    file_name="weather_live_forecast.csv",
+                    mime="text/csv",
+                    use_container_width=True
+                )
+
+                st.caption(
+                    "Weather data provided by "
+                    "[Open-Meteo](https://open-meteo.com/). "
+                    "Current conditions are model-based weather data."
+                )
+
+            except Exception as api_error:
+
+                st.warning(
+                    "Live weather is temporarily unavailable. "
+                    "Your existing XGBoost predictions are still available."
+                )
+
+                st.caption(
+                    f"API information: {api_error}"
+                )
+
+        else:
+
+            st.info(
+                "Select a country and city from the dataset "
+                "to view live weather information."
+            )
+
+
+        # ------------------------------------------
+        # SELECTED LOCATION SUMMARY - ORIGINAL
         # ------------------------------------------
 
         if not filtered_df.empty:
@@ -521,10 +1012,7 @@ if uploaded_file is not None:
                 "Temperature statistics based on selected dataset records."
             )
 
-
-            # --------------------------------------
             # KPI CARDS
-            # --------------------------------------
 
             k1, k2, k3, k4 = st.columns(4)
 
@@ -548,10 +1036,7 @@ if uploaded_file is not None:
                 total_records
             )
 
-
-            # --------------------------------------
-            # CIRCULAR TEMPERATURE GAUGE
-            # --------------------------------------
+            # TEMPERATURE GAUGE
 
             st.divider()
 
@@ -673,10 +1158,7 @@ if uploaded_file is not None:
                     unsafe_allow_html=True
                 )
 
-
-            # --------------------------------------
             # TEMPERATURE TREND
-            # --------------------------------------
 
             st.divider()
 
@@ -732,10 +1214,7 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-
-            # --------------------------------------
             # TEMPERATURE DISTRIBUTION
-            # --------------------------------------
 
             st.divider()
 
@@ -774,10 +1253,7 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-
-            # --------------------------------------
             # WEATHER CONDITION BREAKDOWN
-            # --------------------------------------
 
             if "condition_text" in filtered_df.columns:
 
@@ -822,10 +1298,7 @@ if uploaded_file is not None:
                     use_container_width=True
                 )
 
-
-            # --------------------------------------
             # AI INSIGHTS
-            # --------------------------------------
 
             st.divider()
 
@@ -856,10 +1329,7 @@ if uploaded_file is not None:
 **Records analysed:** {total_records}
 """)
 
-
-            # --------------------------------------
             # FILTERED PREDICTION RESULTS
-            # --------------------------------------
 
             st.divider()
 
@@ -880,10 +1350,7 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-
-        # ------------------------------------------
         # COMPLETE DATASET RESULTS
-        # ------------------------------------------
 
         st.divider()
 
@@ -912,10 +1379,7 @@ if uploaded_file is not None:
             "Predictions generated successfully!"
         )
 
-
-        # ------------------------------------------
         # MODEL INSIGHTS - ORIGINAL ASSETS
-        # ------------------------------------------
 
         st.divider()
 
@@ -969,7 +1433,6 @@ if uploaded_file is not None:
         except Exception:
             pass
 
-
     except Exception as e:
 
         st.error(f"Error: {e}")
@@ -1000,6 +1463,10 @@ Global Climate Intelligence & Temperature Prediction Platform
 Powered by XGBoost • Streamlit • Machine Learning
 
 <br><br>
+
+Live Weather Data: Open-Meteo
+
+<br>
 
 Predicting Tomorrow. Protecting Today.
 
