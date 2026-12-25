@@ -16,224 +16,136 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# PREMIUM ENTERPRISE DESIGN
+# PROFESSIONAL DARK BLUE DESIGN
 # --------------------------------------------------
 
 st.markdown("""
 <style>
 
-/* ================= GLOBAL THEME ================= */
+/* GLOBAL */
 
 :root {
     --bg: #071426;
-    --sidebar: #09182d;
-    --card: #10233d;
-    --card2: #142b49;
+    --sidebar: #0b1b32;
+    --card: #10243d;
     --blue: #168bff;
     --cyan: #29d4e8;
     --white: #f4f8ff;
-    --muted: #91a5be;
-    --border: rgba(125,165,210,.16);
+    --muted: #9aadc4;
+    --border: #203b59;
 }
 
 .stApp {
-    background: var(--bg);
-    color: var(--white);
+    background: #071426;
+    color: #f4f8ff;
 }
 
 [data-testid="stAppViewContainer"] {
-    background: var(--bg);
+    background: #071426;
 }
 
 [data-testid="stHeader"] {
-    background: rgba(7,20,38,.95);
+    background: #071426;
 }
 
 .block-container {
-    max-width: 1550px;
-    padding: 1.5rem 2.2rem 3rem;
+    max-width: 1600px;
+    padding: 1.5rem 2rem 3rem;
 }
 
-/* ================= SIDEBAR ================= */
+/* SIDEBAR */
 
 [data-testid="stSidebar"] {
     background: linear-gradient(
         180deg,
-        #09182d 0%,
-        #0c203b 55%,
-        #09182d 100%
+        #0b1b32,
+        #102a48,
+        #09182c
     );
-    border-right: 1px solid var(--border);
-}
-
-[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1.5rem;
-}
-
-[data-testid="stSidebar"] [data-testid="stImage"] img {
-    border-radius: 13px;
+    border-right: 1px solid #203b59;
 }
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {
-    color: #f4f8ff !important;
-    font-weight: 850;
+    color: white !important;
 }
 
 [data-testid="stSidebar"] p {
-    color: #b7c9df !important;
-    line-height: 1.6;
+    color: #b8cce1 !important;
 }
 
 [data-testid="stSidebar"] hr {
-    border-color: rgba(255,255,255,.12);
+    border-color: #29415e;
 }
 
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    border-radius: 12px;
-    border: 1px solid rgba(41,212,232,.2);
+/* MAIN TEXT */
+
+h1, h2, h3, h4 {
+    color: #f4f8ff !important;
 }
 
-.sidebar-caption {
-    color: #29d4e8;
-    font-size: .72rem;
-    font-weight: 850;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: .5rem;
+p, label {
+    color: #c3d1e2;
 }
 
-/* ================= HERO ================= */
-
-.hero-label {
-    color: #29d4e8;
-    font-size: .76rem;
-    font-weight: 850;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: .8rem;
+[data-testid="stCaptionContainer"] {
+    color: #91a8c1 !important;
 }
 
-.hero-title {
-    color: #ffffff;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    line-height: 1.08;
+/* HERO */
+
+.hero-heading {
+    color: white;
+    font-size: 38px;
     font-weight: 900;
-    letter-spacing: -1.5px;
-    text-align: left;
+    letter-spacing: -1px;
 }
 
-.hero-title span {
+.hero-accent {
     color: #29baff;
 }
 
-.hero-subtitle {
-    color: #bdcce0;
-    font-size: 1.05rem;
+.hero-description {
+    color: #b8cce1;
+    font-size: 16px;
     line-height: 1.7;
-    margin-top: .9rem;
-    max-width: 750px;
 }
 
-.hero-note {
-    display: inline-block;
-    margin-top: 1.2rem;
-    padding: .65rem 1.1rem;
-    background: rgba(22,139,255,.16);
-    border: 1px solid rgba(41,212,232,.3);
-    border-radius: 30px;
-    color: #e3f8ff;
-    font-size: .84rem;
-    font-weight: 750;
-}
+/* SECTION HEADINGS */
 
-[data-testid="stImage"] img {
-    border-radius: 16px;
-}
-
-/* ================= STATUS BAR ================= */
-
-.top-status {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: .7rem;
-    margin-bottom: 1rem;
-}
-
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    background: rgba(27,190,123,.12);
-    color: #5de6ad;
-    border: 1px solid rgba(27,190,123,.3);
-    padding: .4rem .85rem;
-    border-radius: 30px;
-    font-size: .76rem;
-    font-weight: 800;
-}
-
-/* ================= SECTION HEADINGS ================= */
-
-.section-heading {
-    color: #eaf4ff;
+[data-testid="stMarkdownContainer"] h2 {
+    color: #eaf5ff;
     font-size: 1.35rem;
     font-weight: 850;
-    margin: 1.8rem 0 .9rem;
-    padding-bottom: .65rem;
-    border-bottom: 1px solid var(--border);
 }
 
-.section-subtitle {
-    color: var(--muted);
-    font-size: .88rem;
-    margin-top: -.5rem;
-    margin-bottom: 1rem;
+[data-testid="stMarkdownContainer"] h3 {
+    color: #dcecff;
+    font-size: 1.1rem;
 }
 
-.stSubheader {
-    color: #eaf4ff !important;
-    font-weight: 850;
-}
-
-/* ================= METRIC CARDS ================= */
-
-.metric-container {
-    background: linear-gradient(
-        145deg,
-        #132b49,
-        #0e2038
-    );
-    border: 1px solid rgba(75,156,230,.2);
-    border-radius: 15px;
-    padding: 1.15rem 1rem;
-    min-height: 112px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.12);
-}
+/* METRICS */
 
 [data-testid="stMetric"] {
     background: linear-gradient(
         145deg,
-        #132b49,
-        #0e2038
+        #142d4b,
+        #10213a
     );
-    border: 1px solid rgba(75,156,230,.2);
+    border: 1px solid #294663;
     border-radius: 15px;
-    padding: 1rem 1.05rem;
-    min-height: 110px;
+    padding: 17px;
+    min-height: 112px;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #a8bdd5 !important;
-    font-size: .85rem;
+    color: #a9c0d9 !important;
     font-weight: 700;
 }
 
 [data-testid="stMetricValue"] {
     color: #ffffff !important;
-    font-size: 1.7rem;
     font-weight: 900;
 }
 
@@ -241,17 +153,13 @@ st.markdown("""
     color: #29d4e8 !important;
 }
 
-/* ================= UPLOAD AREA ================= */
+/* FILE UPLOADER */
 
 [data-testid="stFileUploader"] {
-    background: #10233d;
-    border: 1.5px dashed rgba(41,212,232,.5);
-    border-radius: 15px;
-    padding: 1rem;
-}
-
-[data-testid="stFileUploader"] section {
-    background: transparent;
+    background: #10243d;
+    border: 1px dashed #29baff;
+    border-radius: 14px;
+    padding: 15px;
 }
 
 [data-testid="stFileUploader"] label,
@@ -259,118 +167,85 @@ st.markdown("""
     color: #dcecff !important;
 }
 
-/* ================= DATA TABLES ================= */
+/* DATAFRAME */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid var(--border);
-    border-radius: 13px;
+    border: 1px solid #294663;
+    border-radius: 12px;
     overflow: hidden;
 }
 
-[data-testid="stTable"] {
-    background: var(--card);
-}
-
-/* ================= CHARTS ================= */
+/* PLOTLY */
 
 [data-testid="stPlotlyChart"] {
-    background: #10233d;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: .7rem;
+    background: #10243d;
+    border: 1px solid #294663;
+    border-radius: 14px;
+    padding: 8px;
 }
 
-/* ================= BUTTONS ================= */
+/* BUTTONS */
 
-.stButton > button,
-.stDownloadButton > button {
+.stButton button,
+.stDownloadButton button {
     background: linear-gradient(
         100deg,
         #0878e8,
         #159fe8
     );
     color: white;
-    border: 1px solid rgba(41,212,232,.25);
+    border: none;
     border-radius: 10px;
-    padding: .55rem 1.1rem;
-    font-weight: 800;
-    transition: all .2s ease;
+    font-weight: 750;
+    min-height: 42px;
 }
 
-.stButton > button:hover,
-.stDownloadButton > button:hover {
-    background: linear-gradient(
-        100deg,
-        #0865c8,
-        #087fca
-    );
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #0868c8;
     color: white;
     border: 1px solid #29d4e8;
 }
 
-/* ================= ALERTS ================= */
+/* ALERTS */
 
 [data-testid="stAlert"] {
     border-radius: 12px;
 }
 
-/* ================= DIVIDERS ================= */
+/* DIVIDERS */
 
 hr {
-    border-color: rgba(125,165,210,.17);
+    border-color: #203b59 !important;
 }
 
-/* ================= CAPTIONS ================= */
+/* FOOTER */
 
-.stCaption,
-[data-testid="stCaptionContainer"] {
-    color: #91a5be !important;
-}
-
-/* ================= FOOTER ================= */
-
-.footer {
+.footer-text {
+    color: #91a5be;
     text-align: center;
-    color: #8298b2;
-    padding: 1.8rem 1rem;
-    margin-top: 3rem;
-    border-top: 1px solid var(--border);
-    line-height: 1.9;
-    font-size: .85rem;
+    font-size: 14px;
 }
 
-.footer strong {
-    color: #29d4e8;
-    font-size: 1rem;
-}
+/* RESPONSIVE */
 
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:900px) {
+@media(max-width: 900px) {
     .block-container {
-        padding: 1.2rem 1rem 2rem;
+        padding: 1rem 1rem 2rem;
     }
 
-    .hero-title {
-        font-size: 2.4rem;
+    .hero-heading {
+        font-size: 30px;
     }
 }
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
     .block-container {
-        padding: .9rem .7rem 1.5rem;
+        padding: .8rem .6rem 1.5rem;
     }
 
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .hero-subtitle {
-        font-size: .9rem;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 1.35rem;
+    .hero-heading {
+        font-size: 25px;
     }
 }
 
@@ -379,24 +254,24 @@ hr {
 
 
 # --------------------------------------------------
-# SIDEBAR - EXISTING FUNCTIONALITY
+# SIDEBAR - EXISTING LOGO
 # --------------------------------------------------
 
 try:
     logo = Image.open("assets/logo.png")
     st.sidebar.image(logo, width=180)
 except:
-    pass
+    st.sidebar.markdown("# 🌦️")
 
-st.sidebar.markdown("""
-<div class="sidebar-caption">
-CLIMATE INTELLIGENCE PLATFORM
-</div>
-""", unsafe_allow_html=True)
+st.sidebar.markdown("## WeatherVision AI™")
 
-st.sidebar.title("WeatherVision AI™")
+st.sidebar.caption("GLOBAL CLIMATE INTELLIGENCE")
 
-st.sidebar.success("✅ Model Status: Ready")
+st.sidebar.success("🟢 Model Status: Ready")
+
+st.sidebar.markdown("---")
+
+st.sidebar.markdown("### MODEL INFORMATION")
 
 st.sidebar.info("""
 **Algorithm:** XGBoost Regressor
@@ -408,95 +283,74 @@ st.sidebar.info("""
 
 st.sidebar.markdown("---")
 
-st.sidebar.markdown("""
-### Platform Features
+st.sidebar.markdown("### PLATFORM FEATURES")
 
-🌡️ AI Temperature Forecasting
+st.sidebar.markdown("""
+🌡️ Temperature Prediction
 
 🌍 Global Weather Data
 
 📊 Interactive Analytics
 
-📥 Download Predictions
+📥 Prediction Downloads
 
 🧠 Model Insights
 """)
 
 st.sidebar.markdown("---")
 
-st.sidebar.markdown("""
-<div style="
-    background:rgba(22,139,255,.10);
-    border:1px solid rgba(41,212,232,.2);
-    border-radius:13px;
-    padding:1rem;
-    text-align:center;
-">
-    <div style="font-size:2rem;">🌐</div>
-    <div style="color:#ffffff;font-weight:800;">
-        Predicting Tomorrow
-    </div>
-    <div style="color:#29d4e8;font-size:.8rem;">
-        Protecting Today
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.sidebar.markdown(
+    "**Predicting Tomorrow.**\n\n"
+    "Protecting Today. 🌐"
+)
 
 
 # --------------------------------------------------
 # TOP STATUS
 # --------------------------------------------------
 
-st.markdown("""
-<div class="top-status">
-    <span class="status-pill">● SYSTEM ONLINE</span>
-</div>
-""", unsafe_allow_html=True)
+left_status, right_status = st.columns([5, 1])
+
+with right_status:
+    st.success("● System Online")
 
 
 # --------------------------------------------------
-# HERO BANNER - EXISTING ASSET
+# HERO SECTION - EXISTING BANNER
 # --------------------------------------------------
 
 try:
-    st.image("assets/banner.jpg", use_container_width=True)
+    st.image(
+        "assets/banner.jpg",
+        use_container_width=True
+    )
 except:
     pass
 
+st.markdown(
+    '<div class="hero-heading">'
+    'WeatherVision <span class="hero-accent">AI™</span>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown("""
-<div style="
-    background:linear-gradient(
-        115deg,
-        #102b4a,
-        #0d2340 65%,
-        #10365a
-    );
-    border:1px solid rgba(41,212,232,.22);
-    border-radius:18px;
-    padding:2rem 2.2rem;
-    margin-top:.5rem;
-    box-shadow:0 12px 35px rgba(0,0,0,.16);
-">
-    <div class="hero-label">
-        AI-POWERED CLIMATE INTELLIGENCE
-    </div>
-
-    <div class="hero-title">
-        WeatherVision <span>AI™</span>
-    </div>
-
-    <div class="hero-subtitle">
-        Intelligent Climate & Temperature Forecasting Platform.
-        Transforming global weather observations into
-        actionable machine learning insights.
-    </div>
-
-    <div class="hero-note">
-        🌍 Global Weather Analytics · Powered by XGBoost
-    </div>
+<div class="hero-description">
+Intelligent Climate & Temperature Forecasting Platform.
+<br>
+Transforming global weather observations into actionable
+machine learning insights.
 </div>
 """, unsafe_allow_html=True)
+
+st.write("")
+
+st.info(
+    "🌐 AI-Powered Climate Intelligence | "
+    "XGBoost Machine Learning | Global Weather Analytics"
+)
+
+st.divider()
 
 
 # --------------------------------------------------
@@ -513,18 +367,15 @@ model = load_model()
 
 
 # --------------------------------------------------
-# DATASET UPLOAD
+# FILE UPLOAD - UNCHANGED
 # --------------------------------------------------
 
-st.markdown("""
-<div class="section-heading">
-    📂 Weather Data Intelligence
-</div>
-<div class="section-subtitle">
-    Upload your global weather dataset to generate AI-powered
-    temperature predictions.
-</div>
-""", unsafe_allow_html=True)
+st.subheader("📂 Upload Weather Dataset")
+
+st.caption(
+    "Upload a CSV dataset containing the required weather "
+    "features to generate temperature predictions."
+)
 
 uploaded_file = st.file_uploader(
     "Choose a CSV File",
@@ -533,18 +384,16 @@ uploaded_file = st.file_uploader(
 
 
 # --------------------------------------------------
-# MAIN PIPELINE - ORIGINAL LOGIC UNCHANGED
+# MAIN PIPELINE - ORIGINAL FUNCTIONALITY
 # --------------------------------------------------
 
 if uploaded_file is not None:
 
     df = pd.read_csv(uploaded_file)
 
-    st.markdown("""
-    <div class="section-heading">
-        📋 Dataset Overview
-    </div>
-    """, unsafe_allow_html=True)
+    st.divider()
+
+    st.subheader("📋 Dataset Overview")
 
     rows, cols = df.shape
 
@@ -553,7 +402,12 @@ if uploaded_file is not None:
     c1.metric("Total Observations", rows)
     c2.metric("Total Columns", cols)
 
-    st.dataframe(df.head(), use_container_width=True)
+    st.markdown("#### Dataset Preview")
+
+    st.dataframe(
+        df.head(),
+        use_container_width=True
+    )
 
     try:
 
@@ -578,7 +432,7 @@ if uploaded_file is not None:
 
 
         # ------------------------------------------
-        # KPI CARDS
+        # FORECAST KPI CARDS
         # ------------------------------------------
 
         avg_temp = round(
@@ -593,14 +447,13 @@ if uploaded_file is not None:
             df["predicted_temperature_celsius"].min(), 2
         )
 
-        st.markdown("""
-        <div class="section-heading">
-            🌡️ AI Forecast Summary
-        </div>
-        <div class="section-subtitle">
-            Key temperature indicators generated by the XGBoost model.
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("🌡️ Forecast Summary")
+
+        st.caption(
+            "Key temperature indicators generated by the AI model."
+        )
 
         k1, k2, k3, k4 = st.columns(4)
 
@@ -629,14 +482,13 @@ if uploaded_file is not None:
         # TEMPERATURE TREND
         # ------------------------------------------
 
-        st.markdown("""
-        <div class="section-heading">
-            📈 Temperature Forecast Trend
-        </div>
-        <div class="section-subtitle">
-            Visual representation of predicted temperature across observations.
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("📈 Temperature Forecast Trend")
+
+        st.caption(
+            "Predicted temperature across uploaded observations."
+        )
 
         chart_df = df.reset_index()
 
@@ -650,8 +502,8 @@ if uploaded_file is not None:
 
         fig.update_layout(
             template="plotly_dark",
-            paper_bgcolor="#10233d",
-            plot_bgcolor="#10233d",
+            paper_bgcolor="#10243d",
+            plot_bgcolor="#10243d",
             font=dict(
                 color="#dcecff",
                 family="Arial"
@@ -662,7 +514,12 @@ if uploaded_file is not None:
             ),
             xaxis_title="Observation",
             yaxis_title="Temperature (°C)",
-            margin=dict(l=20, r=20, t=55, b=30),
+            margin=dict(
+                l=25,
+                r=25,
+                t=55,
+                b=35
+            ),
             hovermode="x unified"
         )
 
@@ -687,14 +544,13 @@ if uploaded_file is not None:
         # TEMPERATURE DISTRIBUTION
         # ------------------------------------------
 
-        st.markdown("""
-        <div class="section-heading">
-            📊 Temperature Distribution
-        </div>
-        <div class="section-subtitle">
-            Understand the distribution of predicted temperature values.
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("📊 Temperature Distribution")
+
+        st.caption(
+            "Distribution of predicted temperature values."
+        )
 
         hist_fig = px.histogram(
             df,
@@ -705,8 +561,8 @@ if uploaded_file is not None:
 
         hist_fig.update_layout(
             template="plotly_dark",
-            paper_bgcolor="#10233d",
-            plot_bgcolor="#10233d",
+            paper_bgcolor="#10243d",
+            plot_bgcolor="#10243d",
             font=dict(color="#dcecff"),
             title_font=dict(
                 size=18,
@@ -714,7 +570,12 @@ if uploaded_file is not None:
             ),
             xaxis_title="Temperature (°C)",
             yaxis_title="Frequency",
-            margin=dict(l=20, r=20, t=55, b=30)
+            margin=dict(
+                l=25,
+                r=25,
+                t=55,
+                b=35
+            )
         )
 
         hist_fig.update_traces(
@@ -733,20 +594,18 @@ if uploaded_file is not None:
         # AI INSIGHTS
         # ------------------------------------------
 
-        st.markdown("""
-        <div class="section-heading">
-            🤖 AI Forecast Insights
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("🤖 AI Forecast Insights")
 
         st.info(f"""
-Average predicted temperature is {avg_temp}°C.
+**Average predicted temperature:** {avg_temp}°C
 
-Highest predicted temperature is {max_temp}°C.
+**Highest predicted temperature:** {max_temp}°C
 
-Lowest predicted temperature is {min_temp}°C.
+**Lowest predicted temperature:** {min_temp}°C
 
-Total records analysed: {len(df)}.
+**Total records analysed:** {len(df)}
 """)
 
 
@@ -754,14 +613,13 @@ Total records analysed: {len(df)}.
         # PREDICTION RESULTS
         # ------------------------------------------
 
-        st.markdown("""
-        <div class="section-heading">
-            📋 Prediction Results
-        </div>
-        <div class="section-subtitle">
-            Preview of generated AI temperature predictions.
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("📋 Prediction Results")
+
+        st.caption(
+            "Preview of the generated temperature predictions."
+        )
 
         st.dataframe(
             df.head(20),
@@ -770,8 +628,10 @@ Total records analysed: {len(df)}.
 
 
         # ------------------------------------------
-        # DOWNLOAD PREDICTIONS
+        # DOWNLOAD RESULTS
         # ------------------------------------------
+
+        st.write("")
 
         csv = df.to_csv(index=False)
 
@@ -792,14 +652,13 @@ Total records analysed: {len(df)}.
         # MODEL INSIGHTS - EXISTING ASSETS
         # ------------------------------------------
 
-        st.markdown("""
-        <div class="section-heading">
-            🧠 Model Intelligence & Insights
-        </div>
-        <div class="section-subtitle">
-            Visual analysis generated during model development.
-        </div>
-        """, unsafe_allow_html=True)
+        st.divider()
+
+        st.subheader("🧠 Model Intelligence & Insights")
+
+        st.caption(
+            "Visualizations generated during model development."
+        )
 
         col1, col2 = st.columns(2, gap="large")
 
@@ -845,7 +704,6 @@ Total records analysed: {len(df)}.
         except:
             pass
 
-
     except Exception as e:
 
         st.error(f"Error: {e}")
@@ -855,22 +713,19 @@ Total records analysed: {len(df)}.
 # FOOTER
 # --------------------------------------------------
 
-st.markdown("""
-<div class="footer">
+st.divider()
 
-<strong>🌦️ WeatherVision AI™</strong>
-
-<br>
-
-Intelligent Climate & Temperature Forecasting Platform
-
-<br>
-
-Powered by XGBoost • Streamlit • Machine Learning
-
-<br>
-
-Global Weather Intelligence | Predicting Tomorrow, Protecting Today
-
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="footer-text">
+        <strong>🌦️ WeatherVision AI™</strong>
+        <br>
+        Intelligent Climate & Temperature Forecasting Platform
+        <br>
+        Powered by XGBoost • Streamlit • Machine Learning
+        <br><br>
+        Predicting Tomorrow. Protecting Today.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
